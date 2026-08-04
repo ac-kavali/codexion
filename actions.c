@@ -6,10 +6,9 @@
 /*   By: achahi <achahi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/04 11:05:53 by achahi            #+#    #+#             */
-/*   Updated: 2026/08/04 11:05:53 by achahi           ###   ########.fr       */
+/*   Updated: 2026/08/04 20:11:31 by achahi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "codexion.h"
 
@@ -29,7 +28,7 @@ static void	take_dongle(t_coder *coder, t_dongle *dongle)
 		}
 		time_wait.tv_sec = dongle->available_at_ms / 1000;    // 10002343ms = 10002s + 343 x 1^6 us
 		time_wait.tv_nsec = (dongle->available_at_ms % 1000) * 1000000;
-		pthread_cond_timedwait(&dongle->dongle_wait, &dongle->lock, &time_wait);
+		pthread_cond_timedwait(&dongle->dongle_cond_wait, &dongle->lock, &time_wait);    //this will stop the thread till other one signal it or the time_white finish
 		if (coder->data->end_program)
 		{
 			pthread_mutex_unlock(&dongle->lock);
@@ -49,6 +48,7 @@ void	take_dongles(t_coder *coder)
 		take_dongle(coder, coder->right_dongle);
 		return ;
 	}
+
 	take_dongle(coder, coder->right_dongle);
 	take_dongle(coder, coder->left_dongle);
 }
@@ -59,13 +59,13 @@ void	release_dongles(t_coder *coder)
 	coder->right_dongle->is_taken = 0;
 	coder->right_dongle->available_at_ms = get_current_time()
 		+ coder->data->dongle_cooldown;
-	pthread_cond_broadcast(&coder->right_dongle->dongle_wait);
+	pthread_cond_broadcast(&coder->right_dongle->dongle_cond_wait);
 	pthread_mutex_unlock(&coder->right_dongle->lock);
 	pthread_mutex_lock(&coder->left_dongle->lock);
 	coder->left_dongle->is_taken = 0;
 	coder->left_dongle->available_at_ms = get_current_time()
 		+ coder->data->dongle_cooldown;
-	pthread_cond_broadcast(&coder->left_dongle->dongle_wait);
+	pthread_cond_broadcast(&coder->left_dongle->dongle_cond_wait);
 	pthread_mutex_unlock(&coder->left_dongle->lock);
 }
 

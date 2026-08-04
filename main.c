@@ -6,7 +6,7 @@
 /*   By: achahi <achahi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/04 11:06:53 by achahi            #+#    #+#             */
-/*   Updated: 2026/08/04 11:06:53 by achahi           ###   ########.fr       */
+/*   Updated: 2026/08/04 15:02:56 by achahi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	main(int argc, char **argv)
 
 	if (argc != 9)
 	{
-		fprintf(stderr, "Read README to know how to run the program.");
+		fprintf(stderr, "Error: invalide number of arguments");
 		return (1);
 	}
 	if (parse_arguments(&data, argv))
@@ -29,7 +29,7 @@ int	main(int argc, char **argv)
 	}
 	if (init_simulation_data(&data))
 	{
-		fprintf(stderr, "Error: Something wrong happens with allocation.");
+		fprintf(stderr, "Error: failled to allocate memory.");
 		return (1);
 	}
 	if (!create_threads(&data))

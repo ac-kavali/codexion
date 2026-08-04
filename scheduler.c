@@ -3,18 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   scheduler.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sksioui <sksioui@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: achahi <achahi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/03/06 19:46:59 by sksioui           #+#    #+#             */
-/*   Updated: 2026/03/31 09:26:10 by sksioui          ###   ########.fr       */
+/*   Updated: 2026/08/04 13:30:31 by achahi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-void	swap_places(t_request *first, t_request *second)
+void	swap_places(t_candidate_coder *first, t_candidate_coder *second)
 {
-	t_request	tmp;
+	t_candidate_coder	tmp;
 
 	tmp = *first;
 	*first = *second;

@@ -6,7 +6,7 @@
 /*   By: achahi <achahi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/04 11:06:43 by achahi            #+#    #+#             */
-/*   Updated: 2026/08/04 11:06:43 by achahi           ###   ########.fr       */
+/*   Updated: 2026/08/04 18:03:17 by achahi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ static int	check_burnout(t_data *data)
 	while (i < data->num_coders)
 	{
 		pthread_mutex_lock(&data->coders[i].coder_lock);
-		if (data->coders[i].is_done)
+		if (data->coders[i].fully_compilled)
 		{
 			pthread_mutex_unlock(&data->coders[i].coder_lock);
 			i++;
@@ -53,7 +53,7 @@ static int	check_all_done(t_data *data)
 	while (i < data->num_coders)
 	{
 		pthread_mutex_lock(&data->coders[i].coder_lock);
-		if (!data->coders[i].is_done)
+		if (!data->coders[i].fully_compilled)
 		{
 			pthread_mutex_unlock(&data->coders[i].coder_lock);
 			return (0);
@@ -83,7 +83,7 @@ void	monitor_routine(t_data *data)
 	while (i < data->num_coders)
 	{
 		pthread_mutex_lock(&data->dongles[i].lock);
-		pthread_cond_broadcast(&data->dongles[i].dongle_wait);
+		pthread_cond_broadcast(&data->dongles[i].dongle_cond_wait);
 		pthread_mutex_unlock(&data->dongles[i].lock);
 		i++;
 	}

@@ -6,7 +6,7 @@
 /*   By: achahi <achahi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/04 11:05:25 by achahi            #+#    #+#             */
-/*   Updated: 2026/08/04 11:05:25 by achahi           ###   ########.fr       */
+/*   Updated: 2026/08/04 18:40:48 by achahi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,14 @@
 # include <unistd.h>
 
 # ifndef CODER_MAX
-#  define CODER_MAX 250
+#  define CODER_MAX 300
 # endif
+
+typedef enum s_scheduler
+{
+	SCHE_FIFO,
+	SCHE_EDF
+}	t_scheduler;
 
 typedef struct s_coder	t_coder;
 
@@ -44,7 +50,7 @@ typedef struct s_dongle
 	long long			available_at_ms;
 	int					is_taken;
 	pthread_mutex_t		lock;
-	pthread_cond_t		dongle_wait;
+	pthread_cond_t		dongle_cond_wait;
 	t_queue				waiting_queue;
 }						t_dongle;
 
@@ -57,8 +63,7 @@ typedef struct s_data
 	long long			time_to_refactor;
 	int					num_compiles_req;
 	int					dongle_cooldown;
-	int					is_edf;
-
+	t_scheduler			scheduler;
 	long long			start_time;
 	int					end_program;
 	t_dongle			*dongles;
@@ -72,9 +77,8 @@ typedef struct s_coder
 	int					coder_id;
 	int					number_of_compiling;
 	long long			last_compile_time;
-	int					is_done;
+	int					fully_compilled;
 	pthread_t			thread;
-
 	pthread_mutex_t		coder_lock;
 	t_data				*data;
 	t_dongle			*right_dongle;

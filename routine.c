@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   routine.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sksioui <sksioui@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: achahi <achahi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/03/07 22:45:31 by sksioui           #+#    #+#             */
-/*   Updated: 2026/03/30 13:38:28 by sksioui          ###   ########.fr       */
+/*   Created: 2026/08/04 13:31:02 by achahi            #+#    #+#             */
+/*   Updated: 2026/08/04 14:57:08 by achahi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	is_coder_done(t_coder *coder)
 	int	val;
 
 	pthread_mutex_lock(&coder->coder_lock);
-	val = coder->is_done;
+	val = coder->fully_compilled;
 	pthread_mutex_unlock(&coder->coder_lock);
 	return (val);
 }
@@ -36,10 +36,10 @@ void	*coder_routine(void *arg)
 {
 	t_coder	*coder;
 
-	coder = (t_coder *)arg;
-	if (coder->data->num_coders == 1)
+	coder = (t_coder *)arg;                     // converting the arguments from (void *) to (t_coder *)
+	if (coder->data->num_coders == 1)			// special case if there is just one coder
 	{
-		take_dongles(coder);
+		take_dongles(coder);					// give it
 		custom_sleep(coder->data->time_to_burnout, coder->data);
 		return (NULL);
 	}
@@ -51,7 +51,7 @@ void	*coder_routine(void *arg)
 		if (coder->number_of_compiling == coder->data->num_compiles_req)
 		{
 			pthread_mutex_lock(&coder->coder_lock);
-			coder->is_done = 1;
+			coder->fully_compilled = 1;
 			pthread_mutex_unlock(&coder->coder_lock);
 			break ;
 		}

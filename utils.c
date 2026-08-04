@@ -6,7 +6,7 @@
 /*   By: achahi <achahi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/04 11:06:28 by achahi            #+#    #+#             */
-/*   Updated: 2026/08/04 11:06:28 by achahi           ###   ########.fr       */
+/*   Updated: 2026/08/04 18:00:27 by achahi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,11 +23,11 @@ long long	get_current_time(void)
 	return (time_in_ms);
 }
 
-void	custom_sleep(long long time_in_ms, t_data *data)
+void	custom_sleep(long long stopwatch_time, t_data *data)     // just this functoin used to wait till the one coder burnout cause there is just one dongle
 {
 	long long	stop;
 
-	stop = get_current_time() + time_in_ms;
+	stop = get_current_time() + stopwatch_time;
 	while (get_current_time() < stop)
 	{
 		if (get_sim_finish(data))
@@ -62,7 +62,7 @@ long long	get_priority(t_coder *coder)
 {
 	long long	priority;
 
-	if (coder->data->is_edf)
+	if (coder->data->scheduler == SCHE_FIFO)
 	{
 		pthread_mutex_lock(&coder->coder_lock);
 		priority = coder->last_compile_time + coder->data->time_to_burnout;
