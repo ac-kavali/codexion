@@ -3,13 +3,13 @@ CFLAGS = -g -Wall -Werror -Wextra
 THREAD_FLAG = -pthread
 NAME = codexion
 
-SRCS = main.c check_arguments.c simulation.c scheduler.c coder_actions.c utils.c
+SRCS = main.c parser.c utils.c actions.c init.c monitor.c routine.c scheduler.c threads.c
 OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	@$(CC) $(CFLAGS) $(THREAD_FLAG) $^ -o $@
+	@$(CC) $(CFLAGS) $^ -o $@
 	@echo Finished "$(NAME)"
 
 %.o: %.c codexion.h

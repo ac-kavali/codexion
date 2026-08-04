@@ -5,41 +5,38 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: achahi <achahi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/08/02 18:14:06 by achahi            #+#    #+#             */
-/*   Updated: 2026/08/02 18:14:07 by achahi           ###   ########.fr       */
+/*   Created: 2026/08/04 11:06:53 by achahi            #+#    #+#             */
+/*   Updated: 2026/08/04 11:06:53 by achahi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+
 #include "codexion.h"
 
-int main(int argc, char **argv){
-	t_simulation simulation;
-	t_table_config arguments = get_valide_arguments(argc, argv);
-	printf("Number of coders: %d\n", arguments.number_of_coders);
-	printf("time to burnout: %ld\n", arguments.time_to_burnout);
-	printf("time to compile: %ld\n", arguments.time_to_compile );
-	printf("time to debug: %ld\n", arguments.time_to_debug);
-	printf("time to refactor:%ld\n", arguments.time_to_refactor);
-	printf("number of required compiles: %d\n", arguments.number_of_compiles_required);
-	printf("dongle cooldown: %ld\n", arguments.dongle_cooldown);
-	if (arguments.scheduler == SCHE_FIFO)
+int	main(int argc, char **argv)
+{
+	t_data	data;
+
+	if (argc != 9)
 	{
-	    printf("Using FIFO\n");
+		fprintf(stderr, "Read README to know how to run the program.");
+		return (1);
 	}
-	else if (arguments.scheduler == SCHE_EDF)
+	if (parse_arguments(&data, argv))
 	{
-	    printf("Using EDF\n");
+		fprintf(stderr, "Error: Invalid arguments");
+		return (1);
 	}
-
-	if (initialize_simulation(&simulation, arguments)){
-    	return (EXIT_FAILURE);
+	if (init_simulation_data(&data))
+	{
+		fprintf(stderr, "Error: Something wrong happens with allocation.");
+		return (1);
 	}
-
-	if (start_simulation(&simulation)) {
-		destroy_simulation(&simulation);
-		return (EXIT_FAILURE);
-	}
-
-	destroy_simulation(&simulation);
-	return 0;
+	if (!create_threads(&data))
+		return (cleanup_simulation_data(&data), 1);
+	monitor_routine(&data);
+	if (!join_threads(&data))
+		return (cleanup_simulation_data(&data), 1);
+	cleanup_simulation_data(&data);
+	return (0);
 }
